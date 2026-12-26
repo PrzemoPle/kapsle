@@ -35,7 +35,10 @@ h1, h2, h3, p, ul { margin: 0; padding: 0; }
 .band .pile { position: absolute; inset: 0; }
 .band .pile .cap { position: absolute; transition: transform .25s ease-out; }
 .band:active .pile .cap { transform: scale(.97); }
-.shelf { padding: 20px 20px calc(24px + var(--sb)); }
+.foot { padding: 14px 20px calc(14px + var(--sb)); text-align: center; font-size: 13px; line-height: 1.5; color: var(--mut); }
+.foot span { white-space: nowrap; }
+.foot a { color: var(--ink); font-weight: 600; text-underline-offset: 2px; padding: 6px 0; }
+.shelf { padding: 20px 20px 10px; }
 .shelf h2 { font: 800 20px/1.1 var(--disp); font-stretch: 105%; }
 .shelf ul { list-style: none; display: flex; gap: 14px; overflow-x: auto; margin: 12px -20px 0; padding: 0 20px 4px; }
 .shelf li { flex: none; width: 84px; text-align: center; font-size: 13px; line-height: 1.25; }

@@ -1,3 +1,6 @@
+/* Wersja i data publikacji, pokazywane na dole ekranu startowego */
+const APP = { ver: '1.0', date: '26.12.2026' };
+
 /* Baza drużyn. Wiersz: id, nazwa, skrót, kraj, siła (1-99), wzór, kolor 1, kolor 2, napis, obwódka
    Wzory: solid, stripes (pionowe pasy), hoops (poziome pasy), halves, sleeves, center, band, sash, diag
    Siła to nasza szacunkowa ocena do symulacji, można ją zmienić w aplikacji. */

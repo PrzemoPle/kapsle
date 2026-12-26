@@ -99,7 +99,8 @@
   function vHome() {
     return `<div class="home"><header class="brand" data-c="lm"><h1>Kapsle</h1>${canInstall() ? '<button data-a="install">Dodaj do telefonu</button>' : ''}</header>
       <div class="bands">${Object.keys(COMPS).map(c => `<button class="band" data-c="${c}" data-a="open" data-id="${c}"><span class="pile">${pile(c)}</span><h2>${COMPS[c].name.replace(' ', '<br>')}</h2><p>${esc(status(c))}</p></button>`).join('')}</div>
-      ${S.cup.length ? `<section class="shelf" data-c="lm"><h2>Gablota zwycięzców</h2><ul>${S.cup.slice().reverse().map(x => `<li>${cap(x.t, 64)}<b>${esc(x.t.name)}</b><span>${COMPS[x.c].name}</span></li>`).join('')}</ul></section>` : ''}</div>`;
+      ${S.cup.length ? `<section class="shelf" data-c="lm"><h2>Gablota zwycięzców</h2><ul>${S.cup.slice().reverse().map(x => `<li>${cap(x.t, 64)}<b>${esc(x.t.name)}</b><span>${COMPS[x.c].name}</span></li>`).join('')}</ul></section>` : ''}
+      <footer class="foot" data-c="lm"><p>Aplikację stworzył <a href="mailto:przemyslaw@plewinski.pl">przemyslaw@plewinski.pl</a> <span>przy pomocy Claude Code</span></p><p>Wersja ${APP.ver}, opublikowana ${APP.date}</p></footer></div>`;
   }
 
   /* ---------- pula drużyn ---------- */

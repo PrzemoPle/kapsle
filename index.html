@@ -56,7 +56,10 @@ h1, h2, h3, p, ul { margin: 0; padding: 0; }
 .band .pile { position: absolute; inset: 0; }
 .band .pile .cap { position: absolute; transition: transform .25s ease-out; }
 .band:active .pile .cap { transform: scale(.97); }
-.shelf { padding: 20px 20px calc(24px + var(--sb)); }
+.foot { padding: 14px 20px calc(14px + var(--sb)); text-align: center; font-size: 13px; line-height: 1.5; color: var(--mut); }
+.foot span { white-space: nowrap; }
+.foot a { color: var(--ink); font-weight: 600; text-underline-offset: 2px; padding: 6px 0; }
+.shelf { padding: 20px 20px 10px; }
 .shelf h2 { font: 800 20px/1.1 var(--disp); font-stretch: 105%; }
 .shelf ul { list-style: none; display: flex; gap: 14px; overflow-x: auto; margin: 12px -20px 0; padding: 0 20px 4px; }
 .shelf li { flex: none; width: 84px; text-align: center; font-size: 13px; line-height: 1.25; }
@@ -318,6 +321,9 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--ink); margin:
 <dialog id="sheet" aria-labelledby="sht"></dialog>
 <div id="toast" role="status"></div>
 <script>
+/* Wersja i data publikacji, pokazywane na dole ekranu startowego */
+const APP = { ver: '1.0', date: '26.12.2026' };
+
 /* Baza drużyn. Wiersz: id, nazwa, skrót, kraj, siła (1-99), wzór, kolor 1, kolor 2, napis, obwódka
    Wzory: solid, stripes (pionowe pasy), hoops (poziome pasy), halves, sleeves, center, band, sash, diag
    Siła to nasza szacunkowa ocena do symulacji, można ją zmienić w aplikacji. */
@@ -1003,7 +1009,8 @@ if (typeof module !== 'undefined') module.exports = Engine;
   function vHome() {
     return `<div class="home"><header class="brand" data-c="lm"><h1>Kapsle</h1>${canInstall() ? '<button data-a="install">Dodaj do telefonu</button>' : ''}</header>
       <div class="bands">${Object.keys(COMPS).map(c => `<button class="band" data-c="${c}" data-a="open" data-id="${c}"><span class="pile">${pile(c)}</span><h2>${COMPS[c].name.replace(' ', '<br>')}</h2><p>${esc(status(c))}</p></button>`).join('')}</div>
-      ${S.cup.length ? `<section class="shelf" data-c="lm"><h2>Gablota zwycięzców</h2><ul>${S.cup.slice().reverse().map(x => `<li>${cap(x.t, 64)}<b>${esc(x.t.name)}</b><span>${COMPS[x.c].name}</span></li>`).join('')}</ul></section>` : ''}</div>`;
+      ${S.cup.length ? `<section class="shelf" data-c="lm"><h2>Gablota zwycięzców</h2><ul>${S.cup.slice().reverse().map(x => `<li>${cap(x.t, 64)}<b>${esc(x.t.name)}</b><span>${COMPS[x.c].name}</span></li>`).join('')}</ul></section>` : ''}
+      <footer class="foot" data-c="lm"><p>Aplikację stworzył <a href="mailto:przemyslaw@plewinski.pl">przemyslaw@plewinski.pl</a> <span>przy pomocy Claude Code</span></p><p>Wersja ${APP.ver}, opublikowana ${APP.date}</p></footer></div>`;
   }
 
   /* ---------- pula drużyn ---------- */
