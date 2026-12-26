@@ -1,0 +1,7 @@
+{
+  "name": "kapsle",
+  "private": true,
+  "description": "Losowanie i symulacja europejskich pucharów",
+  "scripts": { "test": "node test/engine.test.js 10", "build": "python3 build.py" },
+  "devDependencies": { "@fontsource-variable/anybody": "*", "@fontsource-variable/onest": "*" }
+}
